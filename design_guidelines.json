@@ -1,0 +1,102 @@
+{
+  "theme_and_archetype": {
+    "theme": "Light/Dark (Auto + Manual)",
+    "archetype": "4 (Swiss & High-Contrast)",
+    "rationale": "Emergency response requires extreme clarity, authority, and immediate actionability. Swiss design's brutalist legibility works best in high-stress, low-light, or chaotic situations."
+  },
+  "color_palette": {
+    "light": {
+      "background": "#FFFFFF",
+      "surface": "#F4F4F5",
+      "text_primary": "#000000",
+      "text_secondary": "#52525B",
+      "border": "#E4E4E7",
+      "primary_emergency": "#FF3B30",
+      "secondary_action": "#007AFF",
+      "success_safe": "#34C759",
+      "warning": "#FFCC00"
+    },
+    "dark": {
+      "background": "#000000",
+      "surface": "#1C1C1E",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "border": "#2C2C2E",
+      "primary_emergency": "#FF453A",
+      "secondary_action": "#0A84FF",
+      "success_safe": "#30D158",
+      "warning": "#FFD60A"
+    }
+  },
+  "typography": {
+    "font_family": "IBM Plex Sans, system-ui, sans-serif",
+    "heading_strategy": "Massive, clear, and tracking-tight. No unnecessary flair.",
+    "body_strategy": "Highly legible, increased line-height.",
+    "scales": {
+      "h1": "text-4xl font-black tracking-tighter",
+      "h2": "text-2xl font-bold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "body": "text-base font-medium leading-relaxed",
+      "small": "text-sm font-semibold tracking-wide uppercase"
+    }
+  },
+  "spacing_and_layout": {
+    "viewport_constraint": "mx-auto w-full max-w-[430px] min-h-screen relative shadow-2xl overflow-x-hidden flex flex-col bg-background text-foreground",
+    "padding_strategy": "Generous touch targets. p-6 for screen edges. min-h-[56px] for all interactive elements (buttons, list items).",
+    "grid_system": "grid-cols-2 gap-4 for the home screen category grid. 1-col for decision trees and step-by-step guides.",
+    "rtl_support_critical": "NEVER use pr, pl, mr, ml, text-left, text-right. ALWAYS use logical properties: pe-*, ps-*, me-*, ms-*, text-start, text-end. dir='rtl' toggles layout automatically."
+  },
+  "components": {
+    "buttons": "Massive, solid colors, rounded-xl or rounded-2xl. High contrast. No subtle borders. text-lg font-bold.",
+    "cards": "Flat background, 1px border or completely borderless with high-contrast background differences. No soft shadows in dark mode.",
+    "smart_decision_tree": "3-tap path: large selectable list items (w-full text-start p-4 bg-surface rounded-xl flex justify-between items-center).",
+    "cpr_metronome": "Screen flashes red/white rhythmically. Massive 100 BPM counter in center. Haptic feedback triggered on each beat using navigator.vibrate(100).",
+    "gps_coordinates": "Massive, monospaced typography for lat/long. 1-tap copy button.",
+    "emergency_sound": "Use Web Audio API (OscillatorNode) to generate a loud, continuous whistle/alarm offline without external files."
+  },
+  "motion_and_interactions": {
+    "transitions": "Snappy, 150ms ease-out. No slow or floaty animations in an emergency.",
+    "hover_states": "hover:brightness-110 for solid colors, focus-visible:ring-4 focus-visible:ring-offset-2 for accessibility.",
+    "cpr_pulse": "CSS keyframe animation (animate-pulse) synchronized exactly with 600ms interval (100 BPM)."
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "sizing": "Large, minimum 32x32 for categories, 24x24 for standard buttons."
+  },
+  "accessibility": {
+    "data_testid": "MANDATORY on all buttons, links, toggles, and significant UI text.",
+    "contrast": "Ensure 7:1 ratio. Dark mode text must be pure white over dark grey.",
+    "screen_reader": "aria-live='assertive' on decision tree changes and CPR beats."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1760783544473-33be6396eb5a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxmaXJzdCUyMGFpZCUyMGVtZXJnZW5jeSUyMHJlc2N1ZXxlbnwwfHx8fDE3NzU1ODU1ODN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Yellow ambulance vehicle with red cross emblems.",
+      "category": "about_page_hero",
+      "instruction": "Use as a header or background image in the 'About Developer' section."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1773139780754-df8cf8d1ee93?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxmaXJzdCUyMGFpZCUyMGVtZXJnZW5jeSUyMHJlc2N1ZXxlbnwwfHx8fDE3NzU1ODU1ODN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Ambulance with emergency personnel at night",
+      "category": "splash_screen_alternative",
+      "instruction": "Can be used with heavy black/red overlay for dramatic, high-contrast visual on splash screens or emergency modals."
+    },
+    {
+      "url": "https://static.prod-images.emergentagent.com/jobs/159f2a1b-f177-44d4-a488-d3b2e0100d2f/images/f63ee06a977b264d5d407a5cd4b4f4e32b0dccbefbeec8ee1b74a0ef6bebda6e.png",
+      "description": "Minimalist high-contrast medical cross and pulse line abstract background",
+      "category": "hero_background",
+      "instruction": "Use as a subtle header background on the Home screen or CPR screen, heavily blurred or low opacity."
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Strictly follow the Mobile-First (430px) constraint. Wrap the entire Router in <div className='mx-auto w-full max-w-[430px] min-h-screen bg-background relative shadow-2xl overflow-x-hidden flex flex-col text-foreground'>.",
+    "Multi-Language requires RTL support. Use `document.documentElement.dir = 'rtl'` for Arabic. ALWAYS use logical Tailwind properties (pe, ps, ms, me, border-s, text-start).",
+    "Offline GPS: Use navigator.geolocation.watchPosition() combined with Lucide icons. Format coordinates distinctly.",
+    "Emergency Sound: Generate it fully offline using Web Audio API (`new AudioContext()`, `createOscillator()`). Make it cycle high/low pitch.",
+    "CPR Metronome: Provide a visual indicator (background color flip every 600ms) and use navigator.vibrate(100) if available.",
+    "Decision Tree: Implement an array/object structure of 3 levels deep. The UI should show one question at a time (progressive) with big, touch-friendly list items.",
+    "Include Shadcn-UI standard practices but strip out the generic 'Vercel' look. Use rounded, high-contrast, accessible cards.",
+    "Make sure Dark Mode works by adding a manual toggle and detecting system preference using `window.matchMedia('(prefers-color-scheme: dark)')`. Tailwind `dark:` variant is heavily recommended.",
+    "Add 'About Developer page for Jafar Electronic Office' and use the ambulance image."
+  ]
+}
