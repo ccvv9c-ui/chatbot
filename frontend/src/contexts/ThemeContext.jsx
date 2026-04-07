@@ -13,6 +13,10 @@ export function ThemeProvider({ children }) {
     try { return getInitialTheme(); } catch { return 'light'; }
   });
 
+  const [isHighContrast, setIsHighContrast] = useState(() => {
+    try { return localStorage.getItem('grg-contrast') === 'high'; } catch { return false; }
+  });
+
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -23,10 +27,21 @@ export function ThemeProvider({ children }) {
     try { localStorage.setItem('grg-theme', theme); } catch {}
   }, [theme]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isHighContrast) {
+      root.classList.add('high-contrast');
+    } else {
+      root.classList.remove('high-contrast');
+    }
+    try { localStorage.setItem('grg-contrast', isHighContrast ? 'high' : 'normal'); } catch {}
+  }, [isHighContrast]);
+
   const toggle = () => setTheme(t => t === 'dark' ? 'light' : 'dark');
+  const toggleContrast = () => setIsHighContrast(v => !v);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle, isDark: theme === 'dark' }}>
+    <ThemeContext.Provider value={{ theme, toggle, isDark: theme === 'dark', isHighContrast, toggleContrast }}>
       {children}
     </ThemeContext.Provider>
   );

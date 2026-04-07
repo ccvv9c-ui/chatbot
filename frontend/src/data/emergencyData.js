@@ -166,6 +166,9 @@ export const emergencyData = {
       es: 'El sangrado severo puede ser mortal en minutos. Actúe rápidamente para controlar la pérdida de sangre.',
       fr: 'Un saignement sévère peut être mortel en quelques minutes. Agissez rapidement pour contrôler la perte de sang.',
     },
+    subcategories: [
+      { id: 'fractures', title: { en: 'Fractures & Broken Bones', ar: 'الكسور وكسر العظام', es: 'Fracturas y Huesos Rotos', fr: 'Fractures et Os Cassés' } },
+    ],
     steps: [
       {
         id: 1,
@@ -269,7 +272,8 @@ export const emergencyData = {
       fr: 'Les urgences des voies aériennes comptent parmi celles qui tuent le plus vite. Agissez immédiatement.',
     },
     subcategories: [
-      { id: 'choking', title: { en: 'Choking (Heimlich)', ar: 'الاختناق (مناورة هيمليك)', es: 'Asfixia (Heimlich)', fr: 'Étouffement (Heimlich)' } },
+      { id: 'choking_adult', title: { en: 'Choking (Adult)', ar: 'اختناق البالغ', es: 'Asfixia (Adulto)', fr: 'Étouffement (Adulte)' } },
+      { id: 'choking_infant', title: { en: 'Choking (Infant)', ar: 'اختناق الرضيع', es: 'Asfixia (Bebé)', fr: 'Étouffement (Nourrisson)' } },
       { id: 'drowning', title: { en: 'Drowning', ar: 'الغرق', es: 'Ahogamiento', fr: 'Noyade' } },
     ],
     steps: [
@@ -360,7 +364,7 @@ export const emergencyData = {
     subcategories: [
       { id: 'burns', title: { en: 'Burns', ar: 'الحروق', es: 'Quemaduras', fr: 'Brûlures' } },
       { id: 'heatstroke', title: { en: 'Heatstroke', ar: 'ضربة الشمس', es: 'Golpe de Calor', fr: 'Coup de Chaleur' } },
-      { id: 'frostbite', title: { en: 'Frostbite', ar: 'عضة الصقيع', es: 'Congelación', fr: 'Gelure' } },
+      { id: 'frostbite', title: { en: 'Frostbite & Hypothermia', ar: 'عضة الصقيع والانخفاض الحراري', es: 'Congelación e Hipotermia', fr: 'Gelure et Hypothermie' } },
       { id: 'poisoning', title: { en: 'Poisoning', ar: 'التسمم', es: 'Envenenamiento', fr: 'Empoisonnement' } },
     ],
     steps: [
@@ -448,15 +452,19 @@ export const emergencyData = {
       es: 'Las mordeduras y picaduras van desde irritación leve hasta emergencias mortales. Mantenga la calma.',
       fr: 'Les morsures et piqûres vont de légères irritations à des urgences mortelles. Restez calme.',
     },
+    subcategories: [
+      { id: 'snakebite', title: { en: 'Snake Bite', ar: 'لدغة الأفعى', es: 'Mordedura de Serpiente', fr: 'Morsure de Serpent' } },
+      { id: 'spider_bite', title: { en: 'Spider / Scorpion', ar: 'العنكبوت / العقرب', es: 'Araña / Escorpión', fr: 'Araignée / Scorpion' } },
+    ],
     steps: [
       {
         id: 1,
-        title: { en: 'SNAKE: Stay Calm & Move Away', ar: 'الأفعى: ابقَ هادئاً وابتعد', es: 'SERPIENTE: Calmarse y Alejarse', fr: 'SERPENT: Rester Calme et S\'éloigner' },
+        title: { en: 'SNAKE: Stay Calm & Move Away', ar: 'الأفعى: ابقَ هادئاً وابتعد', es: 'SERPIENTE: Calmarse y Alejarse', fr: "SERPENT: Rester Calme et S'éloigner" },
         description: {
           en: 'Move away from the snake. Do NOT try to catch it. Identify it visually if safe. Call emergency (112) immediately.',
           ar: 'ابتعد عن الأفعى. لا تحاول إمساكها. حددها بصرياً إذا كان آمناً. اتصل بالطوارئ (112) فوراً.',
           es: 'Aléjese de la serpiente. NO trate de atraparla. Identifíquela visualmente si es seguro. Llame a emergencias (112) inmediatamente.',
-          fr: 'Éloignez-vous du serpent. N\'essayez PAS de l\'attraper. Identifiez-le visuellement si sûr. Appelez les urgences (112) immédiatement.',
+          fr: "Éloignez-vous du serpent. N'essayez PAS de l'attraper. Identifiez-le visuellement si sûr. Appelez les urgences (112) immédiatement.",
         },
         critical: true,
         tip: {

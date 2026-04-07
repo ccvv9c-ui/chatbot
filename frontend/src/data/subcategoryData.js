@@ -941,6 +941,274 @@ export const subcategoryData = {
       },
     ],
   },
+
+  // ==========================================
+  // TRAUMA SUB-CATEGORIES
+  // ==========================================
+
+  fractures: {
+    id: 'fractures',
+    color: '#C2410C',
+    title: {
+      en: 'Fractures & Broken Bones',
+      ar: 'الكسور وكسر العظام',
+      es: 'Fracturas y Huesos Rotos',
+      fr: 'Fractures et Os Cassés',
+    },
+    description: {
+      en: 'Fractures can be life-threatening if major bones (femur, pelvis, spine) are involved. Immobilization is the #1 priority. NEVER try to straighten a broken bone.',
+      ar: 'الكسور قد تهدد الحياة إذا كانت عظام رئيسية مصابة. التثبيت هو الأولوية رقم 1. لا تحاول أبداً تقويم عظمة مكسورة.',
+      es: 'Las fracturas pueden ser mortales si están involucrados huesos importantes. La inmovilización es la prioridad #1. NUNCA intente enderezar un hueso roto.',
+      fr: "Les fractures peuvent mettre la vie en danger si les os majeurs sont impliqués. L'immobilisation est la priorité #1. Ne tentez JAMAIS de redresser un os cassé.",
+    },
+    steps: [
+      {
+        id: 1,
+        title: { en: 'Identify the Fracture', ar: 'حدد الكسر', es: 'Identificar la Fractura', fr: 'Identifier la Fracture' },
+        description: {
+          en: 'Signs of fracture: SEVERE pain at injury site, swelling, bruising, deformity (abnormal shape/angulation), inability to move or bear weight on the limb, bone visible through skin (OPEN FRACTURE — treat as a wound emergency). OPEN fracture: bone protrudes through skin — do NOT push bone back, cover loosely with a clean cloth. Call 112 for: open fractures, suspected spine/pelvis/femur fractures, multiple fractures, unconscious victim.',
+          ar: 'علامات الكسر: ألم شديد في موضع الإصابة، ورم، كدمات، تشوه (شكل/زاوية غير طبيعية)، عجز عن تحريك الطرف أو تحمل الوزن، عظمة مرئية عبر الجلد (كسر مفتوح). كسر مفتوح: عظمة تبرز عبر الجلد — لا تدفعها للخلف، غطِّ برفق بقماش نظيف. اتصل بـ 112 لـ: الكسور المفتوحة، الكسور المشتبه بها في العمود الفقري/الحوض/عظمة الفخذ.',
+          es: 'Signos de fractura: DOLOR SEVERO en el sitio, hinchazón, moretones, deformidad, incapacidad de mover el miembro, hueso visible (FRACTURA ABIERTA). Fractura abierta: hueso sobresale — NO empuje hueso, cúbralo con tela limpia. Llame al 112 para: fracturas abiertas, columna/pelvis/fémur, fracturas múltiples.',
+          fr: "Signes de fracture: DOULEUR SÉVÈRE au site, gonflement, ecchymoses, déformation, incapacité à bouger le membre, os visible (FRACTURE OUVERTE). Fracture ouverte: os saillant — NE poussez PAS l'os, couvrez légèrement d'un linge propre. Appelez le 112 pour: fractures ouvertes, colonne/bassin/fémur.",
+        },
+        critical: false,
+        tip: {
+          en: 'When in doubt — treat as a fracture. Safer to immobilize a sprain than miss a fracture.',
+          ar: 'في حالة الشك — تعامل معه ككسر. من الأآمن تثبيت التواء من إغفال كسر.',
+          es: 'En caso de duda — trátelo como fractura. Es más seguro inmovilizar un esguince que pasar por alto una fractura.',
+          fr: "En cas de doute — traitez comme une fracture. Il est plus sûr d'immobiliser une entorse que de manquer une fracture.",
+        },
+      },
+      {
+        id: 2,
+        title: { en: 'Call Emergency Services', ar: 'اتصل بخدمات الطوارئ', es: 'Llamar a Emergencias', fr: 'Appeler les Secours' },
+        description: {
+          en: 'Call 112 IMMEDIATELY for: any open (compound) fracture, suspected spinal/pelvic/femur fracture, multiple fractures, loss of sensation/pulse below fracture, fractures with major blood loss. Give your exact location. Do NOT move victim if spinal fracture suspected until EMS arrives. Keep victim warm and calm.',
+          ar: 'اتصل بـ 112 فوراً لـ: أي كسر مفتوح (مركب)، كسر مشتبه به في العمود الفقري/الحوض/الفخذ، كسور متعددة، فقدان الإحساس/النبض أسفل الكسر. لا تحرك الضحية إذا اشتببت بكسر في العمود الفقري حتى وصول الإسعاف.',
+          es: 'Llame al 112 INMEDIATAMENTE para: fracturas abiertas, columna/pelvis/fémur, múltiples fracturas, pérdida de sensación/pulso bajo la fractura. NO mueva a la víctima si se sospecha fractura espinal hasta que llegue el EMS.',
+          fr: "Appelez le 112 IMMÉDIATEMENT pour: fractures ouvertes, colonne/bassin/fémur, fractures multiples, perte de sensibilité/pouls sous la fracture. NE bougez PAS la victime si une fracture vertébrale est suspectée.",
+        },
+        critical: true,
+        tip: {
+          en: 'Femur (thigh bone) fracture can cause 2-3 litres of internal blood loss — it is a life-threatening emergency.',
+          ar: 'كسر عظمة الفخذ يمكن أن يسبب فقدان دم داخلي 2-3 لتر — إنه طارئ مهدد للحياة.',
+          es: 'La fractura de fémur puede causar 2-3 litros de pérdida de sangre interna — es una emergencia mortal.',
+          fr: "La fracture du fémur peut causer 2-3 litres de perte de sang interne — c'est une urgence vitale.",
+        },
+      },
+      {
+        id: 3,
+        title: { en: 'Control Any Bleeding', ar: 'تحكم في أي نزيف', es: 'Controlar el Sangrado', fr: 'Contrôler le Saignement' },
+        description: {
+          en: 'For OPEN fractures: Do NOT touch or push the bone. Apply a clean, moist dressing AROUND (not over) the protruding bone. Use a ring pad or improvise — make a circular cushion around the bone. Apply firm pressure to wound edges only. For closed fractures with swelling: gently apply pressure around the area with a pad.',
+          ar: 'للكسور المفتوحة: لا تلمس أو تدفع العظمة. ضع ضمادة نظيفة رطبة حول العظمة البارزة (لا فوقها). استخدم وسادة حلقية أو احترف صنعها. اضغط بلطف على حواف الجرح فقط.',
+          es: 'Para FRACTURAS ABIERTAS: NO toque el hueso. Aplique un vendaje limpio y húmedo ALREDEDOR (no sobre) el hueso prominente. Use un cojín anular o improvise. Para fracturas cerradas: aplique suavemente presión alrededor.',
+          fr: "Pour les FRACTURES OUVERTES: Ne touchez PAS l'os. Appliquez un pansement propre et humide AUTOUR (pas sur) l'os saillant. Utilisez un coussin annulaire. Pour les fractures fermées: appliquez doucement une pression autour.",
+        },
+        critical: true,
+        tip: {
+          en: 'A ring pad: roll bandage into a donut/ring shape, place around bone, apply dressing over the ring.',
+          ar: 'وسادة حلقية: الف ضمادة على شكل دونات/حلقة، ضعها حول العظمة، ضع الضماد فوق الحلقة.',
+          es: 'Almohadilla de anillo: enrolle vendaje en forma de dona/anillo, coloque alrededor del hueso.',
+          fr: "Coussin annulaire: enroulez un bandage en forme de beignet/anneau, placez autour de l'os.",
+        },
+      },
+      {
+        id: 4,
+        title: { en: 'Immobilize — Do NOT Straighten', ar: 'ثبّت — لا تقوّم', es: 'Inmovilizar — NO Enderezar', fr: 'Immobiliser — NE PAS Redresser' },
+        description: {
+          en: 'CRITICAL RULE: Immobilize the fracture IN THE POSITION FOUND. Do NOT attempt to straighten or reduce the fracture. Splint ABOVE and BELOW the fracture (one joint on each side). This prevents further movement and nerve/vessel damage. Pad the splint well with soft material.',
+          ar: 'القاعدة الحرجة: ثبّت الكسر في الوضع الذي وجدته. لا تحاول تقويمه أو تخفيضه. ثبّت فوق وتحت الكسر (مفصل على كل جانب). هذا يمنع المزيد من الحركة وتلف الأعصاب/الأوعية. وسّد الجبيرة جيداً بمادة ناعمة.',
+          es: 'REGLA CRÍTICA: Inmovilice la fractura EN LA POSICIÓN ENCONTRADA. NO intente enderezar. Entablille POR ARRIBA y POR DEBAJO (una articulación cada lado). Esto previene daño adicional. Acolche la férula con material suave.',
+          fr: "RÈGLE CRITIQUE: Immobilisez la fracture DANS LA POSITION TROUVÉE. N'essayez PAS de redresser. Attelle AU-DESSUS et EN-DESSOUS (une articulation de chaque côté). Rembourrrez bien l'attelle.",
+        },
+        critical: true,
+        tip: {
+          en: 'Exception: if pulse/sensation is absent below fracture, gentle traction may be needed — only if trained.',
+          ar: 'استثناء: إذا كان النبض/الإحساس غائباً أسفل الكسر، قد يكون الشد اللطيف ضرورياً — فقط إذا كنت مدرباً.',
+          es: 'Excepción: si falta pulso/sensación bajo la fractura, puede necesitarse tracción suave — solo si está entrenado.',
+          fr: "Exception: si le pouls/sensibilité est absent sous la fracture, une traction douce peut être nécessaire — uniquement si formé.",
+        },
+      },
+      {
+        id: 5,
+        title: { en: 'Apply a Makeshift Splint', ar: 'ضع جبيرة ارتجالية', es: 'Aplicar una Férula Improvisada', fr: 'Appliquer une Attelle Improvisée' },
+        description: {
+          en: 'Splint materials: sticks, walking poles, folded cardboard, rolled magazine, umbrella, another limb (buddy splinting). Secure with strips of clothing, bandages, or ties — NOT directly on fracture site. Check circulation (pulse, color, warmth, sensation) BEFORE and AFTER splinting. If circulation is compromised after splinting, loosen immediately.',
+          ar: 'مواد الجبيرة: عصي، أعمدة المشي، كرتون مطوي، مجلة ملفوفة، مظلة، طرف آخر (جبيرة رفيق). ثبّت بأشرطة من الملابس أو ضمادات — ليس مباشرة على موضع الكسر. تحقق من الدورة الدموية (نبض، لون، دفء، إحساس) قبل وبعد التجبير.',
+          es: 'Materiales para férula: palos, bastones, cartón doblado, revista enrollada, paraguas, otro miembro. Asegure con tiras de ropa — NO directamente en el sitio. Verifique circulación (pulso, color, calor, sensación) ANTES y DESPUÉS.',
+          fr: "Matériaux d'attelle: bâtons, cannes, carton plié, magazine roulé, parapluie, autre membre. Fixez avec des bandes de vêtements — PAS directement sur le site. Vérifiez la circulation (pouls, couleur, chaleur, sensibilité) AVANT et APRÈS.",
+        },
+        critical: false,
+        tip: {
+          en: 'Buddy splinting: for toe/finger fractures, tape the injured digit to the adjacent one using soft padding in between.',
+          ar: 'جبيرة الرفيق: لكسور الأصابع، لاصق الإصبع المصاب بالمجاور مع وسادة ناعمة بينهما.',
+          es: 'Tablilla de compañero: para fracturas de dedos, pegue el dedo lesionado al adyacente con relleno suave entre ellos.',
+          fr: "Attelle de compagnon: pour les fractures de doigts, attachez le doigt blessé à celui adjacent avec un rembourrage doux entre les deux.",
+        },
+      },
+      {
+        id: 6,
+        title: { en: 'Apply Cold & Elevate', ar: 'ضع ثلجاً وارفع', es: 'Aplicar Frío y Elevar', fr: 'Appliquer le Froid et Élever' },
+        description: {
+          en: 'Apply a cold pack/ice wrapped in cloth to the fracture site — 20 minutes ON, 20 minutes OFF. NEVER apply ice directly to skin. If possible and safe (no spinal injury), elevate the fractured limb above heart level to reduce swelling and pain. Monitor for signs of compromised circulation every 15 minutes.',
+          ar: 'ضع كيساً بارداً/ثلجاً مُلفّفاً في قماش على موضع الكسر — 20 دقيقة تشغيل، 20 دقيقة إيقاف. لا تضع الثلج مباشرة على الجلد. إذا أمكن وبأمان، ارفع الطرف المكسور فوق مستوى القلب.',
+          es: 'Aplique una bolsa fría/hielo envuelto en tela — 20 minutos ON, 20 minutos OFF. NUNCA aplique hielo directo a la piel. Si es posible y seguro, eleve el miembro fracturado.',
+          fr: "Appliquez une poche froide/glace enveloppée dans un tissu — 20 minutes ON, 20 minutes OFF. N'appliquez JAMAIS la glace directement sur la peau. Si possible et sûr, élevez le membre fracturé.",
+        },
+        critical: false,
+        tip: {
+          en: 'RICE: Rest, Ice, Compression (gentle), Elevation. Valid for sprains and minor fractures alike.',
+          ar: 'RICE: راحة، ثلج، ضغط خفيف، رفع. صالح للالتواءات والكسور الطفيفة على حد سواء.',
+          es: 'RICE: Reposo, Hielo, Compresión (suave), Elevación. Válido para esguinces y fracturas menores.',
+          fr: "RICE: Repos, Glace, Compression (légère), Élévation. Valable pour les entorses et les fractures légères.",
+        },
+      },
+      {
+        id: 7,
+        title: { en: 'Spinal & Pelvic Fractures — CRITICAL', ar: 'كسور العمود الفقري والحوض — حرج', es: 'Fracturas Espinales y Pélvicas — CRÍTICO', fr: 'Fractures Vertébrales et Pelviennes — CRITIQUE' },
+        description: {
+          en: 'SUSPECT spinal fracture if: high-energy trauma (car crash, fall >3m), neck/back pain, tingling/numbness in limbs, weakness or paralysis, loss of bladder/bowel control. DO NOT MOVE. Keep victim absolutely still. Stabilize head/neck manually in neutral position with both hands. Call 112. If airway compromised: use jaw-thrust ONLY. Stay until EMS arrives.',
+          ar: 'اشتبه بكسر في العمود الفقري إذا: صدمة عالية الطاقة، ألم رقبة/ظهر، وخز/خدر في الأطراف، ضعف أو شلل، فقدان السيطرة على المثانة/الأمعاء. لا تحرك. ابقِ الضحية ساكنة تماماً. ثبّت الرأس/الرقبة بكلتا اليدين. اتصل بـ 112.',
+          es: 'SOSPECHE fractura espinal si: trauma de alta energía, dolor de cuello/espalda, hormigueo/entumecimiento en miembros, debilidad o parálisis. NO MUEVA. Mantenga absolutamente quieto. Estabilice cabeza/cuello con ambas manos. Llame al 112.',
+          fr: "SOUPÇONNEZ une fracture vertébrale si: traumatisme à haute énergie, douleur cou/dos, picotements/engourdissements dans les membres, faiblesse ou paralysie. NE BOUGEZ PAS. Gardez absolument immobile. Stabilisez tête/cou des deux mains. Appelez le 112.",
+        },
+        critical: true,
+        tip: {
+          en: 'Pelvic fractures: suspect in high-energy trauma with hip/groin pain. Apply a pelvic binder (belt or sheet tied tightly around hips) while awaiting EMS.',
+          ar: 'كسور الحوض: اشتبه في صدمة عالية الطاقة مع ألم الورك/المغبن. ضع رابطاً للحوض (حزام أو ورقة مربوطة بإحكام حول الوركين) أثناء انتظار الإسعاف.',
+          es: 'Fractura pélvica: sospeche en trauma de alta energía con dolor de cadera/ingle. Aplique una faja pélvica (cinturón o sábana atada alrededor de las caderas) mientras espera el EMS.',
+          fr: "Fractures pelviennes: suspecter lors de traumatisme à haute énergie avec douleur à la hanche/aine. Appliquer une ceinture pelvienne (ceinture ou drap attaché serré autour des hanches) en attendant le SAMU.",
+        },
+      },
+    ],
+  },
+
+  // ==========================================
+  // BITES SUB-CATEGORIES
+  // ==========================================
+
+  spider_bite: {
+    id: 'spider_bite',
+    color: '#7C3AED',
+    title: {
+      en: 'Spider & Scorpion Sting',
+      ar: 'لدغة العنكبوت والعقرب',
+      es: 'Picadura de Araña y Escorpión',
+      fr: "Piqûre d'Araignée et Scorpion",
+    },
+    description: {
+      en: 'Most spider bites are harmless, but black widow, brown recluse, and large scorpions can cause life-threatening reactions. Identify carefully and monitor closely.',
+      ar: 'معظم لدغات العناكب غير ضارة، لكن العنكبوت الأسود الأرملة والعنكبوت البني المنزوي والعقارب الكبيرة يمكن أن تسبب ردود فعل مهددة للحياة. حدد بعناية وراقب عن كثب.',
+      es: 'La mayoría de las picaduras de araña son inofensivas, pero la viuda negra, la reclusa parda y los escorpiones grandes pueden causar reacciones mortales.',
+      fr: "La plupart des piqûres d'araignée sont inoffensives, mais la veuve noire, la recluse brune et les grands scorpions peuvent provoquer des réactions mortelles.",
+    },
+    steps: [
+      {
+        id: 1,
+        title: { en: 'Ensure Safety & Identify', ar: 'تأمين السلامة والتعرف', es: 'Asegurar Seguridad e Identificar', fr: 'Assurer la Sécurité et Identifier' },
+        description: {
+          en: 'Move away from the spider/scorpion. DO NOT handle or attempt to kill it. Take a photo from a safe distance if possible (species identification helps treatment). DANGEROUS species: Black widow — red/orange hourglass marking, shiny black. Brown recluse — violin-shaped marking on back, tan/brown. Scorpions — especially small yellow/bark scorpion or large dark ones. Seek immediate medical attention for any of these.',
+          ar: 'ابتعد عن العنكبوت/العقرب. لا تتعامل معه أو تحاول قتله. التقط صورة من مسافة آمنة إذا أمكن. الأنواع الخطرة: العنكبوت الأسود الأرملة — علامة ساعة رملية حمراء/برتقالية، لامع أسود. العنكبوت البني المنزوي — علامة كمان على الظهر. العقارب — خاصة العقرب الأصفر الصغير أو الكبير الداكن.',
+          es: 'Aléjese. NO manipule el animal. Tome una foto desde distancia segura. ESPECIES PELIGROSAS: Viuda negra — marca de reloj de arena rojo/naranja. Reclusa parda — marca de violín en la espalda. Escorpiones — especialmente pequeños amarillos/corteza.',
+          fr: "Éloignez-vous. NE manipulez PAS l'animal. Prenez une photo à distance sûre. ESPÈCES DANGEREUSES: Veuve noire — marque de sablier rouge/orange. Recluse brune — marque de violon dans le dos. Scorpions — surtout petits jaunes.",
+        },
+        critical: false,
+        tip: {
+          en: 'Safe rule: any bite/sting causing significant symptoms (pain >3/10, spreading redness, systemic symptoms) deserves emergency evaluation.',
+          ar: 'القاعدة الآمنة: أي لدغة تسبب أعراضاً مهمة (ألم >3/10، احمرار منتشر، أعراض جهازية) تستحق تقييماً طارئاً.',
+          es: 'Regla segura: cualquier picadura que cause síntomas significativos merece evaluación de emergencia.',
+          fr: "Règle sûre: toute morsure causant des symptômes significatifs mérite une évaluation d'urgence.",
+        },
+      },
+      {
+        id: 2,
+        title: { en: 'Clean the Bite Area', ar: 'نظّف منطقة اللدغة', es: 'Limpiar el Área de Picadura', fr: 'Nettoyer la Zone de Piqûre' },
+        description: {
+          en: 'Wash gently with soap and water for at least 5 minutes. Rinse thoroughly with clean water. Pat dry with a clean cloth. Apply antiseptic if available (iodine solution, alcohol, chlorhexidine). Remove any rings, watches, or jewelry from the bitten limb — swelling may occur rapidly. Keep the area clean and dry.',
+          ar: 'اغسل برفق بالصابون والماء لمدة 5 دقائق على الأقل. اشطف بالماء النظيف. جفّف بقماش نظيف. ضع مطهراً إذا توفر. انزع أي خواتم أو ساعات أو مجوهرات من الطرف الملدوغ — الورم قد يحدث بسرعة.',
+          es: 'Lavar suavemente con jabón y agua por al menos 5 minutos. Enjuagar con agua limpia. Secar. Aplicar antiséptico si disponible. Quitar anillos/relojes del miembro afectado.',
+          fr: "Lavez doucement avec du savon et de l'eau pendant au moins 5 minutes. Rincez à l'eau propre. Séchez. Appliquez un antiseptique si disponible. Retirez bagues/montres du membre affecté.",
+        },
+        critical: false,
+        tip: {
+          en: 'Bee/wasp stinger still present? Scrape it sideways with a card or fingernail — never squeeze or pull.',
+          ar: 'إبرة النحل/الدبور لا تزال موجودة؟ اكشطها جانباً ببطاقة أو ظفر — لا تضغط أو تسحب.',
+          es: 'Aguijón aún presente? Raspe lateralmente con tarjeta o uña — nunca apriete.',
+          fr: "Dard encore présent? Grattez latéralement avec une carte ou un ongle — ne jamais pincer.",
+        },
+      },
+      {
+        id: 3,
+        title: { en: 'Apply Cold Compress', ar: 'ضع كمادة باردة', es: 'Aplicar Compresa Fría', fr: 'Appliquer une Compresse Froide' },
+        description: {
+          en: 'Wrap ice or a cold pack in a thin cloth. Apply to the bite site for 15-20 minutes. Remove for 15-20 minutes. Repeat. Cold reduces pain, slows venom absorption, and reduces swelling. For scorpion stings: cold application significantly reduces pain. Do NOT apply ice directly to skin — risk of frostbite.',
+          ar: 'الف ثلجاً أو كيساً بارداً في قماش رقيق. ضعه على موضع اللدغة 15-20 دقيقة. ارفعه 15-20 دقيقة. كرر. البرودة تقلل الألم وتبطئ امتصاص السم وتقلل الورم. لسع العقرب: البرودة تقلل الألم بشكل ملحوظ.',
+          es: 'Envuelva hielo en un paño delgado. Aplique en el sitio 15-20 minutos. Retire 15-20 minutos. Repita. El frío reduce dolor y absorción de veneno. Para picaduras de escorpión: reduce significativamente el dolor.',
+          fr: "Enveloppez de la glace dans un linge fin. Appliquez sur le site 15-20 minutes. Retirez 15-20 minutes. Répétez. Le froid réduit la douleur et l'absorption du venin.",
+        },
+        critical: false,
+        tip: {
+          en: 'No ice? Use a cold can of drink, cold water cloth, or even chilled metal.',
+          ar: 'لا يوجد ثلج؟ استخدم علبة مشروب بارد أو قماشاً بالماء البارد أو معدناً بارداً.',
+          es: '¿Sin hielo? Use una lata fría, tela mojada fría, o metal frío.',
+          fr: "Pas de glace? Utilisez une canette froide, un linge humide froid, ou du métal froid.",
+        },
+      },
+      {
+        id: 4,
+        title: { en: 'Immobilize & Monitor', ar: 'ثبّت وراقب', es: 'Inmovilizar y Monitorear', fr: 'Immobiliser et Surveiller' },
+        description: {
+          en: 'Keep the bitten limb BELOW heart level (reduces venom spread). Minimize movement. Mark the boundary of any redness/swelling with a pen, noting the time — this tracks progression. Monitor for the next 2-4 hours for signs of worsening. Check: expanding redness, increasing pain, change in consciousness, breathing difficulty.',
+          ar: 'ابقِ الطرف الملدوغ أسفل مستوى القلب (يقلل انتشار السم). قلل الحركة. حدد حدود أي احمرار/ورم بقلم مع ملاحظة الوقت — هذا يتتبع التقدم. راقب خلال 2-4 ساعات التالية.',
+          es: 'Mantenga el miembro afectado BAJO el nivel del corazón. Minimice movimiento. Marque el borde del enrojecimiento/hinchazón con bolígrafo con la hora. Monitoree las próximas 2-4 horas.',
+          fr: "Gardez le membre affecté EN DESSOUS du niveau du cœur. Minimisez les mouvements. Marquez le bord de toute rougeur/gonflement avec un stylo, en notant l'heure.",
+        },
+        critical: false,
+        tip: {
+          en: 'Photo every 30 minutes: document the progression of redness/swelling — invaluable for medical team.',
+          ar: 'صورة كل 30 دقيقة: وثّق تطور الاحمرار/الورم — لا تقدر بثمن للفريق الطبي.',
+          es: 'Foto cada 30 minutos: documente la progresión — invaluable para el equipo médico.',
+          fr: "Photo toutes les 30 minutes: documentez la progression — inestimable pour l'équipe médicale.",
+        },
+      },
+      {
+        id: 5,
+        title: { en: 'Dangerous Reaction Signs — CALL 112', ar: 'علامات الردود الخطرة — اتصل بـ 112', es: 'Signos de Reacción Peligrosa — LLAME 112', fr: 'Signes de Réaction Dangereuse — APPELEZ 112' },
+        description: {
+          en: 'CALL 112 IMMEDIATELY if any of these appear: Severe spreading muscle cramps/spasms (black widow). Significant tissue death/necrosis spreading from bite (brown recluse). Difficulty breathing, chest tightness, or throat swelling. Severe headache, hypertension, or very fast heart rate. Excessive sweating, drooling, or uncontrolled twitching (scorpion). Numbness/tingling spreading beyond bite site. Altered consciousness or seizures.',
+          ar: 'اتصل بـ 112 فوراً إذا ظهر أي من هذه: تشنجات عضلية شديدة منتشرة (أرملة سوداء). تنخر نسيجي مهم ينتشر من موضع اللدغة (بني منزوي). صعوبة التنفس أو تورم الحلق. صداع شديد أو ارتفاع ضغط الدم أو معدل ضربات قلب مرتفع جداً. تعرق مفرط أو تقطر اللعاب أو ارتعاش لا يمكن السيطرة عليه (عقرب). خدر/وخز ينتشر.',
+          es: 'LLAME al 112 INMEDIATAMENTE si aparece: Calambres musculares severos (viuda negra). Necrosis tisular que se extiende (reclusa). Dificultad respiratoria o hinchazón de garganta. Cefalea severa o taquicardia extrema. Sudoración excesiva, salivación o contracciones (escorpión). Alteración de consciencia.',
+          fr: "Appelez le 112 IMMÉDIATEMENT si l'un de ces signes apparaît: Crampes/spasmes musculaires sévères étendus (veuve noire). Nécrose tissulaire se propageant (recluse). Difficultés respiratoires ou gonflement de la gorge. Céphalées sévères ou tachycardie extrême. Transpiration excessive, salivation ou contractions (scorpion). Conscience altérée.",
+        },
+        critical: true,
+        tip: {
+          en: 'All children with spider/scorpion bites: GO TO HOSPITAL immediately — children are far more vulnerable to venom effects.',
+          ar: 'جميع الأطفال مع لدغات العناكب/العقارب: اذهب إلى المستشفى فوراً — الأطفال أكثر عرضة لتأثيرات السم بكثير.',
+          es: 'Todos los niños con picaduras de araña/escorpión: IR AL HOSPITAL inmediatamente — los niños son mucho más vulnerables.',
+          fr: "Tous les enfants avec des piqûres d'araignée/scorpion: ALLER À L'HÔPITAL immédiatement — les enfants sont beaucoup plus vulnérables.",
+        },
+      },
+      {
+        id: 6,
+        title: { en: 'Seek Medical Care & Antivenom', ar: 'اطلب الرعاية الطبية ومصل السم', es: 'Atención Médica y Antídoto', fr: 'Soins Médicaux et Antivenin' },
+        description: {
+          en: 'ALL scorpion stings: recommend hospital evaluation even without severe symptoms — especially children, elderly, and pregnant women. Antivenom is available for many dangerous species at hospitals. Provide the medical team with: photo of the spider/scorpion, time of bite, progression notes, vital signs. Do NOT take antihistamines as a substitute for proper medical evaluation — they do NOT neutralize venom.',
+          ar: 'جميع لسعات العقرب: يُوصى بالتقييم في المستشفى حتى بدون أعراض شديدة — خاصة الأطفال والمسنين والحوامل. مصل السم متاح للعديد من الأنواع الخطرة في المستشفيات. قدم للفريق الطبي: صورة للعنكبوت/العقرب، وقت اللدغة، ملاحظات التطور.',
+          es: 'TODAS las picaduras de escorpión: recomiende evaluación hospitalaria — especialmente niños, ancianos y embarazadas. El antídoto está disponible para muchas especies peligrosas. Proporcione al equipo: foto, hora de picadura, notas de progresión.',
+          fr: "TOUTES les piqûres de scorpion: recommander une évaluation hospitalière — surtout enfants, personnes âgées et femmes enceintes. L'antivenin est disponible pour de nombreuses espèces dangereuses. Fournissez à l'équipe: photo, heure de piqûre, notes de progression.",
+        },
+        critical: false,
+        tip: {
+          en: 'After treatment: rest for 24-48h, avoid alcohol, watch for any delayed reactions.',
+          ar: 'بعد العلاج: استرح لمدة 24-48 ساعة، تجنب الكحول، راقب أي ردود فعل متأخرة.',
+          es: 'Después del tratamiento: repose 24-48h, evite alcohol, observe reacciones retardadas.',
+          fr: "Après le traitement: reposez-vous 24-48h, évitez l'alcool, surveillez les réactions tardives.",
+        },
+      },
+    ],
+  },
 };
 
 export default subcategoryData;
+

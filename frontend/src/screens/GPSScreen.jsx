@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { MapPin, Copy, RefreshCw, Compass, AlertCircle } from 'lucide-react';
+import { MapPin, Copy, RefreshCw, Compass, AlertCircle, MessageCircle, MessageSquare } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 import translations from '../data/translations';
 import clsx from 'clsx';
@@ -70,6 +70,18 @@ export default function GPSScreen() {
     } catch {
       // fallback
     }
+  };
+
+  const shareWhatsApp = () => {
+    if (!location) return;
+    const msg = `${gps.share_message}\n${gps.latitude}: ${location.latitude.toFixed(6)}\n${gps.longitude}: ${location.longitude.toFixed(6)}${location.accuracy ? `\n${gps.accuracy}: ±${location.accuracy.toFixed(0)}${gps.meters}` : ''}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+
+  const shareSMS = () => {
+    if (!location) return;
+    const msg = `${gps.share_message}\n${gps.latitude}: ${location.latitude.toFixed(6)}\n${gps.longitude}: ${location.longitude.toFixed(6)}`;
+    window.location.href = `sms:?body=${encodeURIComponent(msg)}`;
   };
 
   const formatCoord = (val, decimals = 6) => {
@@ -182,7 +194,7 @@ export default function GPSScreen() {
               data-testid="gps-copy-btn"
               onClick={copyCoords}
               className={clsx(
-                'w-full min-h-[56px] rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-150 touch-active',
+                'w-full min-h-[52px] rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-150 touch-active',
                 copied
                   ? 'bg-[var(--success)] text-white'
                   : 'bg-[var(--secondary)] text-white hover:brightness-110'
@@ -191,6 +203,27 @@ export default function GPSScreen() {
               <Copy size={18} />
               {copied ? gps.copied : gps.copy}
             </button>
+
+            {/* Share Row */}
+            <div className="flex gap-2">
+              <button
+                data-testid="gps-share-whatsapp"
+                onClick={shareWhatsApp}
+                className="flex-1 flex items-center justify-center gap-2 min-h-[48px] rounded-xl font-bold text-sm text-white touch-active hover:brightness-110 transition-all"
+                style={{ backgroundColor: '#25D366' }}
+              >
+                <MessageCircle size={16} />
+                {gps.share_whatsapp}
+              </button>
+              <button
+                data-testid="gps-share-sms"
+                onClick={shareSMS}
+                className="flex-1 flex items-center justify-center gap-2 min-h-[48px] rounded-xl font-bold text-sm border border-[var(--border)] text-[var(--text-primary)] touch-active bg-[var(--surface)] hover:border-[var(--secondary)] transition-all"
+              >
+                <MessageSquare size={16} />
+                {gps.share_sms}
+              </button>
+            </div>
           </div>
         )}
       </div>

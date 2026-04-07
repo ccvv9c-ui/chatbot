@@ -1,9 +1,10 @@
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronRight, Activity } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Activity, ExternalLink } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 import translations from '../data/translations';
 import emergencyData from '../data/emergencyData';
+import { subcategoryData } from '../data/subcategoryData';
 import { getCategoryIcon } from '../components/CategoryIcons';
 import clsx from 'clsx';
 
@@ -30,17 +31,10 @@ export default function CategoryScreen() {
   const description = cat.description[lang] || cat.description.en;
   const color = cat.color;
 
-  const handleStart = () => {
-    navigate(`/category/${id}/steps`);
-  };
-
   return (
     <div data-testid="category-screen" className="flex flex-col min-h-full pb-20 screen-enter">
       {/* Hero Header */}
-      <div
-        className="relative px-5 pt-12 pb-8"
-        style={{ backgroundColor: `${color}18` }}
-      >
+      <div className="relative px-5 pt-12 pb-8" style={{ backgroundColor: `${color}18` }}>
         <button
           data-testid="back-button"
           onClick={() => navigate(-1)}
@@ -48,7 +42,6 @@ export default function CategoryScreen() {
         >
           <ArrowLeft size={20} className="rtl-flip" />
         </button>
-
         <div className="flex flex-col items-center text-center gap-3 mt-2">
           {getCategoryIcon(id, 72, color)}
           <div>
@@ -107,22 +100,39 @@ export default function CategoryScreen() {
           })}
         </div>
 
-        {/* Subcategories if any */}
-        {cat.subcategories && (
+        {/* Detailed Scenario Guides */}
+        {cat.subcategories && cat.subcategories.length > 0 && (
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] mb-2">
-              Includes:
+              {t.steps.detailed_guides}
             </p>
-            <div className="flex flex-wrap gap-2">
-              {cat.subcategories.map(sub => (
-                <span
-                  key={sub.id}
-                  className="px-3 py-1 rounded-full text-xs font-bold border"
-                  style={{ borderColor: color, color }}
-                >
-                  {sub.title[lang] || sub.title.en}
-                </span>
-              ))}
+            <div className="flex flex-col gap-2">
+              {cat.subcategories.map(sub => {
+                const hasGuide = !!subcategoryData[sub.id];
+                return hasGuide ? (
+                  <button
+                    key={sub.id}
+                    data-testid={`subcategory-${sub.id}`}
+                    onClick={() => navigate(`/subcategory/${sub.id}/steps`)}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-all touch-active text-start"
+                    style={{ borderColor: `${color}40`, backgroundColor: `${color}08` }}
+                  >
+                    <ExternalLink size={14} style={{ color }} className="flex-shrink-0" />
+                    <span className="text-sm font-bold flex-1" style={{ color }}>
+                      {sub.title[lang] || sub.title.en}
+                    </span>
+                    <ChevronRight size={14} className="opacity-40 rtl-flip" style={{ color }} />
+                  </button>
+                ) : (
+                  <span
+                    key={sub.id}
+                    className="px-3 py-2 rounded-xl text-xs font-bold border inline-block"
+                    style={{ borderColor: `${color}30`, color }}
+                  >
+                    {sub.title[lang] || sub.title.en}
+                  </span>
+                );
+              })}
             </div>
           </div>
         )}
@@ -130,7 +140,7 @@ export default function CategoryScreen() {
         {/* Start Button */}
         <button
           data-testid="start-guide-button"
-          onClick={handleStart}
+          onClick={() => navigate(`/category/${id}/steps`)}
           className="w-full min-h-[56px] rounded-xl font-bold text-lg text-white flex items-center justify-center gap-2 hover:brightness-110 transition-all touch-active"
           style={{ backgroundColor: color }}
         >

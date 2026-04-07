@@ -7,7 +7,7 @@ import clsx from 'clsx';
 const BPM = 100;
 const INTERVAL_MS = (60 / BPM) * 1000; // 600ms
 
-export default function Metronome() {
+export default function Metronome({ onBeat }) {
   const { lang } = useLang();
   const t = translations[lang] || translations.en;
   const cpr = t.cpr;
@@ -34,6 +34,7 @@ export default function Metronome() {
     if (navigator.vibrate) {
       navigator.vibrate(80);
     }
+    onBeat?.();
     setTimeout(() => setBeat(false), 200);
   }, []);
 

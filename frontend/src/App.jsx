@@ -11,6 +11,8 @@ import DecisionTreeScreen from './screens/DecisionTreeScreen';
 import GPSScreen from './screens/GPSScreen';
 import SoundScreen from './screens/SoundScreen';
 import AboutScreen from './screens/AboutScreen';
+import BreatheScreen from './screens/BreatheScreen';
+import SubcategoryStepScreen from './screens/SubcategoryStepScreen';
 
 function AppShell() {
   return (
@@ -25,6 +27,8 @@ function AppShell() {
             <Route path="/category/:id" element={<CategoryScreen />} />
             <Route path="/category/:id/steps" element={<StepScreen />} />
             <Route path="/category/:id/cpr" element={<CPRScreen />} />
+            <Route path="/subcategory/:subId/steps" element={<SubcategoryStepScreen />} />
+            <Route path="/breathe" element={<BreatheScreen />} />
             <Route path="/decision" element={<DecisionTreeScreen />} />
             <Route path="/gps" element={<GPSScreen />} />
             <Route path="/sound" element={<SoundScreen />} />

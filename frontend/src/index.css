@@ -94,8 +94,37 @@ body {
   animation: cprBeat 600ms ease-in-out infinite;
 }
 
+/* High Contrast Mode — for night emergencies */
+.high-contrast {
+  --background: #000000;
+  --surface: #0D0D0D;
+  --text-primary: #FFFFFF;
+  --text-secondary: #FFE600;
+  --border: #FFFFFF;
+  --primary: #FF2222;
+  --secondary: #00CFFF;
+  --success: #00FF88;
+  --warning: #FFE600;
+  --cpr-flash: #FF2222;
+}
+
 /* Touch feedback */
 .touch-active:active {
   transform: scale(0.97);
   transition: transform 80ms ease;
+}
+
+/* Breathe animation helpers */
+@keyframes breathePulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.breathe-ring {
+  animation: breathePulse 4s ease-in-out infinite;
+}
+
+/* Utility */
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out;
 }
