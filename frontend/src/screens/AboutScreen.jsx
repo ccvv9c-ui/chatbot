@@ -122,15 +122,16 @@ export default function AboutScreen() {
                 data-testid={`about-lang-${code}`}
                 onClick={() => setLang(code)}
                 className={clsx(
-                  'flex items-center justify-between p-3 rounded-xl border transition-all touch-active',
+                  'flex items-center justify-between p-3 rounded-xl border transition-all touch-active font-bold text-sm',
                   lang === code
-                    ? 'bg-[var(--primary)] bg-opacity-10 border-[var(--primary)] border-opacity-40 text-[var(--primary)]'
+                    ? 'border-[var(--primary)] text-white'
                     : 'bg-[var(--background)] border-[var(--border)] text-[var(--text-primary)]'
                 )}
+                style={lang === code ? { backgroundColor: 'var(--primary)' } : undefined}
               >
-                <span className="font-bold text-sm">{langNames[code]}</span>
+                <span>{langNames[code]}</span>
                 {lang === code && (
-                  <div className="w-2 h-2 rounded-full bg-[var(--primary)]" />
+                  <div className="w-2 h-2 rounded-full bg-white" />
                 )}
               </button>
             ))}

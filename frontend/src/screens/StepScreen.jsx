@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ChevronRight, ChevronLeft, Lightbulb, AlertTriangle, RotateCcw, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ChevronLeft, Lightbulb, AlertTriangle, RotateCcw, CheckCircle, Activity } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 import translations from '../data/translations';
 import emergencyData from '../data/emergencyData';
@@ -138,27 +138,43 @@ export default function StepScreen() {
           </div>
         )}
 
-        {/* Step Dots */}
-        <div className="flex items-center justify-center gap-1.5 mb-4">
+        {/* Step Dots - larger tap targets */}
+        <div className="flex items-center justify-center gap-2 mb-4">
           {steps.map((s, idx) => (
             <button
               key={idx}
               data-testid={`step-dot-${idx}`}
               onClick={() => { setCurrentStep(idx); setShowTip(false); }}
               className={clsx(
-                'rounded-full transition-all duration-200 touch-active',
+                'rounded-full transition-all duration-200 touch-active p-1.5',
                 idx === currentStep
-                  ? 'w-5 h-2.5'
+                  ? 'w-8 h-5'
                   : idx < currentStep
-                  ? 'w-2 h-2'
-                  : 'w-2 h-2 opacity-30'
+                  ? 'w-5 h-5'
+                  : 'w-5 h-5 opacity-30'
               )}
-              style={{
-                backgroundColor: idx <= currentStep ? color : 'var(--border)',
-              }}
-            />
+            >
+              <div className={clsx(
+                'rounded-full w-full h-full',
+                idx === currentStep ? 'h-2.5' : 'h-2'
+              )}
+              style={{ backgroundColor: idx <= currentStep ? color : 'var(--border)' }}
+              />
+            </button>
           ))}
         </div>
+
+        {/* CPR Metronome Quick Access */}
+        {cat.hasCPRMetronome && (
+          <button
+            data-testid="cpr-metronome-quick"
+            onClick={() => navigate(`/category/${id}/cpr`)}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-[var(--primary)] text-[var(--primary)] font-bold text-sm mb-2 touch-active hover:bg-[var(--primary)] hover:bg-opacity-10 transition-all"
+          >
+            <Activity size={18} />
+            {t.cpr.title} →
+          </button>
+        )}
       </div>
 
       {/* Bottom Navigation */}

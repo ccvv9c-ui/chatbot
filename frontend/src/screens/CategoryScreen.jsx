@@ -31,11 +31,7 @@ export default function CategoryScreen() {
   const color = cat.color;
 
   const handleStart = () => {
-    if (cat.hasCPRMetronome) {
-      navigate(`/category/${id}/cpr`);
-    } else {
-      navigate(`/category/${id}/steps`);
-    }
+    navigate(`/category/${id}/steps`);
   };
 
   return (

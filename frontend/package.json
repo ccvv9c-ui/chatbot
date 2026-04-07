@@ -2,6 +2,7 @@
   "name": "global-rescue-guide",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "yarn@1.22.22",
   "scripts": {
     "start": "vite --port 3000 --host 0.0.0.0",

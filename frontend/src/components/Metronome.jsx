@@ -133,8 +133,8 @@ export default function Metronome() {
       </div>
 
       {/* Instruction */}
-      <div className="w-full bg-[var(--primary)] bg-opacity-10 border border-[var(--primary)] border-opacity-30 rounded-xl p-3 text-center">
-        <p className="text-sm font-bold text-[var(--primary)]">{cpr.instruction}</p>
+      <div className="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl p-3 text-center">
+        <p className="text-sm font-bold text-[var(--text-primary)]">{cpr.instruction}</p>
         <p className="text-xs text-[var(--text-secondary)] mt-1">{cpr.depth}</p>
       </div>
 

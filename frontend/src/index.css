@@ -48,6 +48,11 @@ body {
   overflow-x: hidden;
 }
 
+[dir="rtl"] body,
+[dir="rtl"] * {
+  font-family: 'Cairo', 'IBM Plex Sans', system-ui, sans-serif !important;
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 3px;
