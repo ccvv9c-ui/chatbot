@@ -1,119 +1,96 @@
-# Global Rescue Guide - PRD
+# Global Rescue Guide — PRD
 
-## App Overview
-**App Name**: Global Rescue Guide / دليل الإنقاذ العالمي  
-**Developer**: Jafar Al-Sadiq Al-Abadi / جعفر الصادق العبادي  
-**Company**: Jafar Electronic Office  
-**Version**: 1.0.0  
-**Date Created**: April 2026
+## Original Problem Statement
+Build a professional, offline-first mobile application titled "Global Rescue Guide" developed by "Jafar Electronic Office".
+
+## Core Requirements
+- Comprehensive medical-grade first-aid instructions (Cardiovascular, Bleeding, Respiratory, Environmental, Bites, Disasters)
+- Haptic/Visual CPR Metronome (100-120 BPM) with screen flash
+- Offline GPS coordinates dashboard with Share (WhatsApp/SMS)
+- 3-tap Smart Decision Tree
+- Emergency sounds / sirens
+- 100% offline (local JSON data)
+- 4 languages (Arabic, English, Spanish, French) with auto-detect and manual switch
+- Light/Dark/High-Contrast modes
+- Android APK/iOS IPA output (implemented as offline PWA with install guide)
+
+## Tech Stack
+- React + Vite (PWA)
+- Tailwind CSS
+- React Router v6
+- Local JSON (zero backend)
+- HTML5 Geolocation API
+- HTML5 Vibration API
 
 ## Architecture
-- **Frontend**: React 18 + Vite 8 (web app, mobile-first 430px)
-- **Backend**: FastAPI (minimal health endpoint)
-- **Storage**: 100% Offline - all content in JS constants (no database)
-- **Routing**: React Router v7
-- **Styling**: Tailwind CSS v3 + CSS custom properties
-- **Fonts**: IBM Plex Sans (Latin) + Cairo (Arabic/RTL)
-
-## Core Requirements (Static)
-1. ✅ 100% Offline - no internet required for any feature
-2. ✅ Multi-Language: English, Arabic (RTL), Spanish, French
-3. ✅ Dark/Light Mode with auto-detect + manual toggle
-4. ✅ Mobile-First Design (430px max-width)
-5. ✅ High-contrast accessible design
-6. ✅ CPR Haptic Metronome at 100 BPM
-7. ✅ Smart Decision Tree (3-tap path)
-8. ✅ Progressive Step-by-Step guides
-9. ✅ Offline GPS Coordinates
-10. ✅ Emergency Sound (Siren/Whistle/SOS)
-11. ✅ About Developer page (Jafar Electronic Office)
-
-## Emergency Categories
-1. **CPR** (Cardiovascular) - 8 steps + metronome
-2. **Bleeding & Trauma** - 5 steps
-3. **Respiratory** (Choking/Drowning) - 4 steps
-4. **Environmental** (Burns/Heatstroke/Frostbite/Poisoning) - 4 steps
-5. **Bites & Stings** (Snake/Spider/Insect) - 4 steps
-6. **Natural Disasters** (Earthquake/Flood/Fire) - 4 steps
-
-## What's Been Implemented (April 2026)
-- Complete React + Vite project setup at /app/frontend
-- All 6 emergency categories with comprehensive content in 4 languages
-- CPR Metronome component (100 BPM, beat count, timer, cycle counter, haptic)
-- Smart Decision Tree with 3-level navigation
-- Progressive Step Guide with CRITICAL badges, tip toggles, dot navigation
-- GPS Screen using navigator.geolocation API
-- Emergency Sound using Web Audio API (Siren, Whistle, SOS morse)
-- Multi-language context (auto-detect device language)
-- Dark/Light theme context (auto-detect system preference)
-- RTL support for Arabic using CSS logical properties
-- Bottom navigation (5 tabs)
-- About Developer page with Jafar Electronic Office details
-
-## Testing Status (April 2026)
-- All 18 test scenarios PASSED (100% success rate)
-- Home screen: ✅
-- Language switching (EN/AR/ES/FR): ✅
-- Dark mode toggle: ✅
-- CPR Metronome: ✅
-- Decision Tree: ✅
-- Step guides navigation: ✅
-- GPS screen: ✅
-- Emergency sound: ✅
-- About page: ✅
-
-## File Structure
 ```
-/app/frontend/
-├── src/
-│   ├── App.jsx (Router + AppShell)
-│   ├── main.jsx
-│   ├── index.css (CSS variables + base styles)
-│   ├── contexts/
-│   │   ├── ThemeContext.jsx
-│   │   └── LanguageContext.jsx
-│   ├── data/
-│   │   ├── translations.js (UI strings × 4 languages)
-│   │   ├── emergencyData.js (all emergency content × 4 languages)
-│   │   └── decisionTree.js (3-level decision structure)
-│   ├── components/
-│   │   ├── CategoryIcons.jsx (SVG icons)
-│   │   ├── BottomNav.jsx
-│   │   ├── Metronome.jsx (CPR 100 BPM)
-│   │   └── EmergencySound.jsx (Web Audio API)
-│   └── screens/
-│       ├── HomeScreen.jsx
-│       ├── CategoryScreen.jsx
-│       ├── StepScreen.jsx
-│       ├── CPRScreen.jsx
-│       ├── DecisionTreeScreen.jsx
-│       ├── GPSScreen.jsx
-│       ├── SoundScreen.jsx
-│       └── AboutScreen.jsx
-/app/backend/
-└── server.py (minimal FastAPI health endpoint)
+/app/frontend/src/
+├── components/
+│   ├── BottomNav.jsx
+│   ├── CategoryIcons.jsx
+│   ├── EmergencySound.jsx
+│   └── Metronome.jsx (with onBeat callback for CPR flash)
+├── contexts/
+│   ├── LanguageContext.jsx (4 langs)
+│   └── ThemeContext.jsx (light/dark + isHighContrast + toggleContrast)
+├── data/
+│   ├── decisionTree.js
+│   ├── emergencyData.js (6 categories with full medical steps)
+│   ├── subcategoryData.js (8 detailed scenario guides)
+│   └── translations.js (EN/AR/ES/FR - complete)
+├── screens/
+│   ├── AboutScreen.jsx (PWA install guide + high contrast toggle + Jafar branding)
+│   ├── BreatheScreen.jsx (NEW - breathing animation 4-2-6 pattern)
+│   ├── CPRScreen.jsx (with beat flash overlay)
+│   ├── CategoryScreen.jsx (subcategory clickable buttons)
+│   ├── DecisionTreeScreen.jsx
+│   ├── GPSScreen.jsx (real geolocation + WhatsApp/SMS share)
+│   ├── HomeScreen.jsx (Decision Tree card + Breathe button + 6 categories)
+│   ├── SoundScreen.jsx
+│   ├── StepScreen.jsx
+│   └── SubcategoryStepScreen.jsx (NEW - uses subcategoryData)
+├── App.jsx (routes including /breathe, /subcategory/:subId/steps)
+├── index.css (CSS vars, high-contrast class, breathe animations)
+└── main.jsx
 ```
 
-## Prioritized Backlog
+## Subcategory Data (8 detailed scenario guides)
+- `choking_adult` - Heimlich maneuver adult
+- `choking_infant` - Infant back blows
+- `drowning` - Water rescue + CPR
+- `burns` - Thermal burns classification
+- `heatstroke` - Heat emergency cooling
+- `snakebite` - Venom first aid
+- `fractures` - Bone fracture + splinting (NEW)
+- `spider_bite` - Spider/scorpion sting (NEW)
 
-### P0 - Done
-- All core features implemented and tested
+## What's Implemented ✅
+- [2025] Full app scaffolding, PWA config, routing
+- [2025] 4-language system (AR/EN/ES/FR) with RTL
+- [2025] Dark/Light theme toggle with localStorage
+- [2025] 6 category screens with medical-grade content
+- [2025] CPR Metronome with Vibration API + screen flash
+- [2025] GPS Screen with real Geolocation API + WhatsApp/SMS share
+- [2025] Smart Decision Tree screen
+- [2025] Emergency sound/siren screen
+- [2025] BreatheScreen (NEW) - calming breathing animation
+- [2025] High Contrast mode toggle (isHighContrast CSS class)
+- [2025] PWA Install Guide in About page (iOS/Android/APK)
+- [2025] Jafar Electronic Office professional branding
+- [2025] Subcategory clickable navigation (8 detailed guides)
+- [2025] Fractures & Spider/Scorpion detailed medical content (NEW)
+- [2025] Complete translations for all new keys in 4 languages
 
-### P1 - Next Phase
-- Expo React Native mobile version for APK/IPA build
-- App store submission guide
-- Offline maps integration (static city maps)
+## P0 Remaining
+- None critical
 
-### P2 - Future
-- Video tutorials embedded offline
-- First aid quizzes
-- Emergency contacts list
-- Nearby hospital finder (offline pre-loaded data)
-- Print-friendly emergency cards
-- SMS/WhatsApp location sharing
+## P1 Upcoming
+- Sound screen could have more variety (currently uses Web Audio API tones)
+- Decision tree could have more branches/depth
 
-## Notes
-- The app runs on port 3000 via `yarn start` → `vite --port 3000 --host 0.0.0.0`
-- No authentication required
-- All content served from local JS constants
-- GPU/device language: navigator.language → auto-select from [en, ar, es, fr]
+## P2 Backlog / Future
+- Service Worker offline caching improvements
+- Add bookmark/favorites for emergency guides
+- PWA manifest icon polish
+- Animated page transitions
+- Add more subcategory detail content (frostbite, poisoning, earthquake, flood, fire)

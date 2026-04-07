@@ -1,13 +1,12 @@
 # Test Credentials
 
-## No Authentication Required
-This app (Global Rescue Guide) does not require any authentication.
+## Application Authentication
+This application requires NO authentication.
+Global Rescue Guide is a 100% offline, no-login PWA.
 
-## Access Details
-- **App URL**: https://b99f8171-fba8-48e8-914b-a5ab9857c30c.preview.emergentagent.com
-- **Auth**: None required
-- **API**: http://localhost:8001 (backend health check only)
+## Test App URL
+https://b99f8171-fba8-48e8-914b-a5ab9857c30c.preview.emergentagent.com
 
-## Developer Info
-- **Developer Email**: ccvv9c@gmail.com
-- **Company**: Jafar Electronic Office
+## Developer Contact (in app)
+Email: ccvv9c@gmail.com
+Company: Jafar Electronic Office (مكتب جعفر الإلكتروني)
